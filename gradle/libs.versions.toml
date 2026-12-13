@@ -15,7 +15,10 @@ lombok-mapstruct-binding = "0.2.0"
 springdoc = "3.2.1"
 modulith = "2.2.0"
 picocli = "4.7.7"
+
 archunit = "1.5.1"
+pitest-plugin = "1.19.0"
+pitest-junit5 = "1.2.3"
 
 [libraries]
 spring-modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "modulith" }
@@ -40,3 +43,5 @@ liquibase = { id = "org.liquibase.gradle", version.ref = "liquibase-plugin" }
 freefair-lombok = { id = "io.freefair.lombok", version.ref = "freefair-lombok" }
 errorprone = { id = "net.ltgt.errorprone", version.ref = "errorprone-plugin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitest-plugin" }

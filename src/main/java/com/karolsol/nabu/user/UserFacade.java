@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 public class UserFacade {
   private final UserRepository userRepository;
 
-  public boolean existById(UUID id) {
+  public boolean existsById(UUID id) {
     return userRepository.existsById(id);
   }
 }
