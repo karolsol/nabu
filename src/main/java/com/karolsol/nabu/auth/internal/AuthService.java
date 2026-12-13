@@ -4,7 +4,7 @@ import com.karolsol.nabu.auth.LoginUserCommand;
 import com.karolsol.nabu.auth.internal.exception.InvalidJwtTokenException;
 import com.karolsol.nabu.user.UserFacade;
 import java.util.UUID;
-import lombok.RequiredArgsConstructor;
+import lombok.AllArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -14,7 +14,7 @@ import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class AuthService {
 
   private final AuthenticationManager authenticationManager;
@@ -39,7 +39,7 @@ public class AuthService {
     try {
       Jwt jwt = jwtService.decodeToken(token);
       String subject = jwt.getSubject();
-      if (subject == null || !userFacade.existById(UUID.fromString(subject))) {
+      if (subject == null || !userFacade.existsById(UUID.fromString(subject))) {
         throw new InvalidJwtTokenException();
       }
       return tokensFor(parseUserId(subject));

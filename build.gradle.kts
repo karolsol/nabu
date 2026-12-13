@@ -20,9 +20,11 @@ plugins {
     alias(libs.plugins.freefair.lombok)
     alias(libs.plugins.errorprone)
     alias(libs.plugins.spotless)
+    alias(libs.plugins.pitest)
 }
 
 group = "com.karolsol"
+val basePackage = "com.karolsol.nabu"
 version = "0.0.1-SNAPSHOT"
 
 val mapstructVersion = "1.6.3"
@@ -105,6 +107,23 @@ spotless {
         removeUnusedImports()
         target("src/**/*.java")
     }
+}
+
+pitest {
+    addJUnitPlatformLauncher.set(false)
+    junit5PluginVersion.set(libs.versions.pitest.junit5)
+    val module = project.findProperty("pitModule")
+    targetClasses.set(setOf(if (module != null) "$basePackage.$module.*" else "$basePackage.*"))
+
+    excludedTestClasses.set(setOf("*ModularityTests", "*ModulithTests"))
+    excludedClasses.set(setOf("*Application", "*Config", "*Configuration", "*Dto", "*MapperImpl"))
+    avoidCallsTo.set(setOf("org.slf4j"))
+
+    threads.set(Runtime.getRuntime().availableProcessors())
+    enableDefaultIncrementalAnalysis.set(true)
+    timestampedReports.set(false)
+    outputFormats.set(setOf("HTML"))
+    mutationThreshold.set(70)
 }
 
 configurations.named("liquibaseRuntime") {

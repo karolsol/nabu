@@ -8,7 +8,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.karolsol.nabu.shared.internal.CurrentUserIdResolver;
 import com.karolsol.nabu.user.RegisterUserCommand;
 import com.karolsol.nabu.user.UserDto;
@@ -30,6 +29,7 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import tools.jackson.databind.json.JsonMapper;
 
 @ExtendWith(MockitoExtension.class)
 class UserControllerTest {
@@ -39,6 +39,8 @@ class UserControllerTest {
   @InjectMocks private UserController userController;
 
   private MockMvc mockMvc;
+
+  private final JsonMapper jsonMapper = JsonMapper.builder().build();
 
   private UserDto userDto(UUID id) {
     Instant timestamp = Instant.parse("2026-01-01T00:00:00Z");
@@ -73,7 +75,7 @@ class UserControllerTest {
           .perform(
               post("/api/v1/users")
                   .contentType(MediaType.APPLICATION_JSON)
-                  .content(new ObjectMapper().writeValueAsString(command)))
+                  .content(jsonMapper.writeValueAsString(command)))
           .andExpect(status().isCreated())
           .andExpect(header().string("Location", "http://localhost/api/v1/users/me"))
           .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
