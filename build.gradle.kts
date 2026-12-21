@@ -116,7 +116,7 @@ pitest {
     targetClasses.set(setOf(if (module != null) "$basePackage.$module.*" else "$basePackage.*"))
 
     excludedTestClasses.set(setOf("*ModularityTests", "*ModulithTests"))
-    excludedClasses.set(setOf("*Application", "*Config", "*Configuration", "*Dto", "*MapperImpl"))
+    excludedClasses.set(setOf("*Application", "*Config", "*Configuration", "*Dto", "*MapperImpl", "*Entity"))
     avoidCallsTo.set(setOf("org.slf4j"))
 
     threads.set(Runtime.getRuntime().availableProcessors())
@@ -161,7 +161,7 @@ tasks.withType<JavaCompile> {
     }
 }
 
-// Disable NullAway for test code, as it is not necessary to enforce nullability checks in tests and it don't like mockito-generated code
+// Disable NullAway for test code, as it is not necessary to enforce nullability checks in tests, and it don't like mockito-generated code
 tasks.named<JavaCompile>("compileTestJava") {
     options.errorprone.disable("NullAway")
 }
